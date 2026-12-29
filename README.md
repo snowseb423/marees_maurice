@@ -15,11 +15,16 @@ Pour chaque jour : courbe de marée avec la nuit grisée et les périodes où le
 tableau mensuel avec lever et coucher du soleil et phase de la Lune, vives-eaux et mortes-eaux, et un
 calendrier lunaire du mois.
 
+L'accueil montre le mois en cours et le suivant. Les mois passés (les douze derniers) sont sur la page
+**Archives**, avec la même courbe du jour et le même tableau, et un choix du mois dans une liste.
+
 ## Contenu
 
 | Fichier | Rôle |
 |---|---|
-| `index.html` | L'application (marée actuelle, courbe du jour, soleil, lune, phase, calendrier lunaire, tableau mensuel) |
+| `index.html` | Accueil : marée actuelle, courbe du jour, soleil, lune, phase, calendrier lunaire, tableau du mois en cours et du suivant |
+| `archive.html` | Archives : courbe du jour et tableau des mois passés, mois choisi dans une liste |
+| `app.js`, `style.css` | Code et styles communs aux deux pages |
 | `astro.js` | Calcul astronomique de secours : lever et coucher du soleil et de la lune, phases |
 | `data/tides.json` | Les prédictions de marées, mises à jour automatiquement |
 | `data/sun_moon.json` | Lever et coucher du soleil et de la lune, heures des phases, mis à jour automatiquement |

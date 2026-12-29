@@ -1,10 +1,13 @@
 // Service worker — Marées Maurice
 // Coquille de l'app : servie depuis le cache, rafraîchie en arrière-plan.
 // Données (data/*.json) : réseau d'abord, cache si hors ligne.
-const VERSION = "marees-v3";
+const VERSION = "marees-v4";
 const SHELL = [
   "./",
   "index.html",
+  "archive.html",
+  "style.css",
+  "app.js",
   "astro.js",
   "manifest.webmanifest",
   "data/tides.json",
@@ -59,9 +62,9 @@ self.addEventListener("fetch", (e) => {
     e.respondWith(staleWhileRevalidate(req, "fonts"));
   } else if (url.origin === location.origin) {
     if (req.mode === "navigate") {
-      e.respondWith(
-        staleWhileRevalidate(new Request(new URL("index.html", self.registration.scope)), VERSION)
-      );
+      // Page demandée (accueil ou archives), sans l'éventuelle ancre ni paramètre
+      const page = url.pathname.endsWith("/") ? new URL("index.html", self.registration.scope) : new URL(url.pathname, url.origin);
+      e.respondWith(staleWhileRevalidate(new Request(page), VERSION));
     } else {
       e.respondWith(staleWhileRevalidate(req, VERSION));
     }

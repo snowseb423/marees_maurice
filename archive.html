@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Archives des marées à l'île Maurice : les mois passés, avec le soleil et la lune, d'après Météo Maurice.">
+<meta name="theme-color" content="#EEF3F4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#071820" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Marées">
+<title>Archives des marées</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="archive">
+
+<div class="wrap">
+  <header>
+    <div>
+      <a class="eyebrow back" href="./">‹ Marées du mois en cours</a>
+      <h1>Archives des marées</h1>
+    </div>
+    <div class="src"><span id="period">Mois archivés</span> · <a href="https://metservice.intnet.mu/sun-moon-and-tides-tides-mauritius.php" target="_blank" rel="noopener">Mauritius Meteorological Services</a><div class="status" id="status"></div></div>
+  </header>
+
+  <div class="banner" id="banner" hidden></div>
+
+  <section class="panel" id="chartPanel">
+    <div class="chart-head">
+      <button class="navbtn" id="prev" aria-label="Jour précédent">‹</button>
+      <div class="chart-title" id="chartTitle"></div>
+      <button class="navbtn" id="next" aria-label="Jour suivant">›</button>
+    </div>
+    <div class="chart-box"><svg id="chart" viewBox="0 0 720 260" role="img" aria-label="Courbe de marée du jour"></svg></div>
+  </section>
+
+  <section class="panel">
+    <div class="tbl-head">
+      <label class="month-pick"><span>Mois</span><select id="monthSelect"></select></label>
+      <div class="chips" role="group" aria-label="Filtres">
+        <button class="chip" id="f-all" data-f="all">Tous les jours</button>
+        <button class="chip" id="f-spring" data-f="spring">Grand marnage ≥ 60 cm</button>
+        <button class="chip" id="f-low" data-f="low">Basse mer ≤ 5 cm</button>
+      </div>
+    </div>
+    <div class="count" id="count"></div>
+    <div class="scroll">
+      <table>
+        <thead><tr>
+          <th>Jour</th>
+          <th class="H">Pleine mer 1</th><th class="H">Pleine mer 2</th>
+          <th class="L">Basse mer 1</th><th class="L">Basse mer 2</th>
+          <th>Marnage</th><th class="S">Soleil</th><th class="M">Lune</th>
+        </tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <p class="note">Hauteurs en centimètres au-dessus du zéro hydrographique ; une valeur négative signifie que la mer descend sous ce niveau de référence. La courbe entre deux extrêmes est une interpolation (sinusoïde) : les heures et hauteurs publiées font foi. Touchez une ligne du tableau pour afficher la courbe du jour. Les douze derniers mois sont conservés.</p>
+  <p class="note">Lever et coucher du <a href="https://metservice.intnet.mu/sun-moon-and-tides-sunrise-sunset-mauritius.php" target="_blank" rel="noopener">soleil</a> et de la <a href="https://metservice.intnet.mu/sun-moon-and-tides-moonrise-moonset-mauritius.php" target="_blank" rel="noopener">lune</a>, heures des <a href="https://metservice.intnet.mu/sun-moon-and-tides-moon-phase.php" target="_blank" rel="noopener">phases</a> : Météo Maurice, heure locale. Hors de la période publiée, ces valeurs sont calculées (en général une minute d'écart au plus avec celles de Météo Maurice) et signalées « calculé » ou en italique. Le pourcentage d'illumination est estimé à partir des heures des phases (à environ 2 % près). Vives-eaux : les trois jours de plus fort marnage autour de chaque nouvelle et pleine lune ; mortes-eaux : la veille, le jour et le lendemain de chaque quartier. Sur la courbe, la nuit est grisée. La Lune est dessinée telle qu'on la voit depuis l'hémisphère sud : croissante, elle est éclairée à gauche.</p>
+</div>
+
+<script src="astro.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
